@@ -14,6 +14,7 @@ sever_socket.bind('127.0.0.1',10086)
 sever_socket.listen(5)
 accept_socket,client_info = sever_socket.accept()
 accept_socket.send(b"Hello World")#加个b转为二进制
-accept_socket.recv(1024).decode('UTF-8')
+data = accept_socket.recv(1024).decode('UTF-8')
+print(data)
 accept_socket.close()
 
