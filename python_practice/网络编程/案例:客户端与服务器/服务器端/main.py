@@ -17,4 +17,10 @@ accept_socket.send(b"Hello World")#加个b转为二进制
 data = accept_socket.recv(1024).decode('UTF-8')
 print(data)
 accept_socket.close()
+#端口号的复用
+#参1:当前套接字对象
+#参2:选项名
+#参3:该选项的值
+sever_socket.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,True)
+
 
